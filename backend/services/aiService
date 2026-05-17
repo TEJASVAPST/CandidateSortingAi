@@ -1,0 +1,60 @@
+const axios = require("axios");
+
+const getAIShortlist = async (jobData, candidates) => {
+
+    try {
+
+        const candidateText = candidates.map((candidate, index) => {
+
+            return `
+${index + 1}. ${candidate.name}
+Skills: ${candidate.skills.join(", ")}
+Experience: ${candidate.experience} years
+Bio: ${candidate.bio}
+`;
+
+        }).join("\n");
+
+        const prompt = `
+Job Requirements:
+Required Skills: ${jobData.requiredSkills.join(", ")}
+Minimum Experience: ${jobData.minExperience} years
+
+Candidates:
+${candidateText}
+
+Rank candidates and explain why they are suitable.
+`;
+
+        const response = await axios.post(
+            "https://openrouter.ai/api/v1/chat/completions",
+            {
+                model: "openai/gpt-4o-mini",
+                messages: [
+                    {
+                        role: "user",
+                        content: prompt
+                    }
+                ]
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        return response.data.choices[0].message.content;
+
+    } catch (error) {
+
+        console.log(error);
+
+        return "AI recommendation failed.";
+
+    }
+
+};
+
+module.exports = getAIShortlist;
