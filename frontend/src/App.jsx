@@ -31,7 +31,7 @@ function App() {
         try {
 
             const response = await axios.get(
-                "http://localhost:5000/api/candidates"
+                "https://candidatesortingai-backend.onrender.com/api/candidates"
             );
 
             setCandidates(response.data);
@@ -77,7 +77,7 @@ function App() {
         try {
 
             await axios.post(
-                "http://localhost:5000/api/candidates",
+                "https://candidatesortingai-backend.onrender.com/api/candidates",
                 {
                     ...formData,
                     skills: formData.skills.split(","),
@@ -121,7 +121,7 @@ function App() {
         try {
 
             const response = await axios.post(
-                "http://localhost:5000/api/match",
+                "https://candidatesortingai-backend.onrender.com/api/match",
                 {
                     requiredSkills:
                         jobData.requiredSkills.split(","),
@@ -151,7 +151,7 @@ function App() {
         try {
 
             const response = await axios.post(
-                "http://localhost:5000/api/ai/shortlist",
+                "https://candidatesortingai-backend.onrender.com/api/ai/shortlist",
                 {
                     requiredSkills:
                         jobData.requiredSkills.split(","),
